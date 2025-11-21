@@ -3,7 +3,7 @@ import Appointment from "@/lib/models/appointment";
 import Doctor from "@/lib/models/doctor";
 import Patient from "@/lib/models/patient";
 import { NextResponse } from "next/server";
-import { getCookie } from 'cookies-next';
+import { cookies } from "next/headers";
 import jwt from 'jsonwebtoken'; // Import jwt for token decoding
 
 dbConnect();
@@ -12,7 +12,7 @@ export const POST = async (request) => {
   const { doctorId, appointmentDate, appointmentTime ,appointmentType } = await request.json();
 
   // Get the token from the cookies
-  const token = getCookie('token', { req: request });
+  const token = cookies().get('token')?.value
 
   if (!token) {
     return NextResponse.json({ message: 'Authentication required' }, { status: 401 });
