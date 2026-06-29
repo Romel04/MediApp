@@ -101,13 +101,13 @@ export default function FindDoctors() {
       </div>
 
       {/* Doctor Cards */}
-      <div className="w-full md:w-3/4 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="w-full md:w-3/4 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         {filteredDoctors.length > 0 ? (
           filteredDoctors.map((doctor) => (
             <DoctorCard key={doctor._id} doctor={doctor} />
           ))
         ) : (
-          <p className="text-center col-span-3">No doctors found.</p>
+          <p className="text-center col-span-1 sm:col-span-2 lg:col-span-3 text-gray-500 py-10">No doctors found.</p>
         )}
       </div>
     </div>

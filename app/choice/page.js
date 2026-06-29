@@ -11,39 +11,42 @@ export default function ChoicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-indigo-50 to-blue-100 flex flex-col items-center justify-center p-6">
-      <h1 className="text-4xl sm:text-5xl font-extrabold text-primary mb-12 text-center">
+    /* Added pt-24 to prevent layout clipping underneath sticky navigation headers */
+    <div className="min-h-screen bg-gradient-to-r from-indigo-50 to-blue-100 flex flex-col items-center justify-center p-6 pt-24 pb-12">
+      <h1 className="text-3xl sm:text-5xl font-extrabold text-primary mb-10 text-center tracking-tight">
         Choose Account Type
       </h1>
 
-      <div className="flex flex-col lg:flex-row items-center justify-center space-y-8 lg:space-y-0 lg:space-x-12 mb-16">
+      <div className="flex flex-col md:flex-row items-stretch justify-center gap-8 w-full max-w-4xl mb-12">
         {/* Doctor Card */}
         <div
           onClick={() => handleSelection("doctor")}
-          className={`border-4 rounded-xl p-10 sm:p-12 flex flex-col items-center cursor-pointer transition-all duration-300 w-full max-w-sm lg:w-80 h-auto lg:h-96 shadow-lg hover:shadow-2xl transform hover:scale-105 ${
+          /* Removed 'lg:h-96' fixed height restriction and replaced width rules with responsive flex layouts */
+          className={`border-4 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-between cursor-pointer transition-all duration-300 w-full md:w-1/2 shadow-lg hover:shadow-2xl transform hover:scale-105 relative ${
             selected === "doctor"
               ? "border-primary bg-white"
-              : "border-gray-300 bg-gray-50"
+              : "border-gray-300 bg-gray-50/70"
           }`}
         >
-          <FaUserMd
-            style={{ fontSize: "60px", sm: "70px", md: "80px" }}
-            className="text-primary mb-6"
-          />
-          <h2 className="text-2xl font-semibold text-text mb-4">Doctor</h2>
           {selected === "doctor" && (
-            <div className="mt-2 text-blue-500">
-              <span className="text-3xl">✔️</span>
-            </div>
+            <div className="absolute top-4 right-4 text-2xl animate-bounce">✔️</div>
           )}
-          <div className="mt-6">
-            <Link href="/choice/doctorLogin">
-              <button className="bg-primary text-white py-3 px-6 rounded-full mb-3 w-full sm:w-52 hover:bg-blue-600 transition-colors">
+          
+          <div className="flex flex-col items-center w-full">
+            {/* Swapped broken inline object sizes with pure Tailwind classes */}
+            <FaUserMd className="text-primary mb-4 text-6xl sm:text-7xl" />
+            <h2 className="text-2xl font-bold text-text mb-2">Doctor</h2>
+            <p className="text-sm text-gray-500 text-center mb-6">Access medical portals and manage diagnostics.</p>
+          </div>
+
+          <div className="flex flex-col gap-3 w-full max-w-xs">
+            <Link href="/choice/doctorLogin" passHref className="w-full">
+              <button className="bg-primary text-white py-3 px-6 rounded-xl font-medium w-full hover:bg-blue-600 active:scale-95 transition-all shadow-md">
                 Login as Doctor
               </button>
             </Link>
-            <Link href="/choice/doctorSignup">
-              <button className="bg-secondary text-white py-3 px-6 rounded-full w-full sm:w-52 hover:bg-green-600 transition-colors">
+            <Link href="/choice/doctorSignup" passHref className="w-full">
+              <button className="bg-secondary text-white py-3 px-6 rounded-xl font-medium w-full hover:bg-green-600 active:scale-95 transition-all shadow-md">
                 Signup as Doctor
               </button>
             </Link>
@@ -53,30 +56,31 @@ export default function ChoicePage() {
         {/* Patient Card */}
         <div
           onClick={() => handleSelection("patient")}
-          className={`border-4 rounded-xl p-10 sm:p-12 flex flex-col items-center cursor-pointer transition-all duration-300 w-full max-w-sm lg:w-80 h-auto lg:h-96 shadow-lg hover:shadow-2xl transform hover:scale-105 ${
+          className={`border-4 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-between cursor-pointer transition-all duration-300 w-full md:w-1/2 shadow-lg hover:shadow-2xl transform hover:scale-105 relative ${
             selected === "patient"
               ? "border-primary bg-white"
-              : "border-gray-300 bg-gray-50"
+              : "border-gray-300 bg-gray-50/70"
           }`}
         >
-          <FaUser
-            style={{ fontSize: "60px", sm: "70px", md: "80px" }}
-            className="text-primary mb-6"
-          />
-          <h2 className="text-2xl font-semibold text-text mb-4">Patient</h2>
           {selected === "patient" && (
-            <div className="mt-2 text-blue-500">
-              <span className="text-3xl">✔️</span>
-            </div>
+            <div className="absolute top-4 right-4 text-2xl animate-bounce">✔️</div>
           )}
-          <div className="mt-6">
-            <Link href="/choice/patientLogin">
-              <button className="bg-primary text-white py-3 px-6 rounded-full mb-3 w-full sm:w-52 hover:bg-blue-600 transition-colors">
+          
+          <div className="flex flex-col items-center w-full">
+            {/* Swapped broken inline object sizes with pure Tailwind classes */}
+            <FaUser className="text-primary mb-4 text-6xl sm:text-7xl" />
+            <h2 className="text-2xl font-bold text-text mb-2">Patient</h2>
+            <p className="text-sm text-gray-500 text-center mb-6">Schedule care routines and coordinate visits.</p>
+          </div>
+
+          <div className="flex flex-col gap-3 w-full max-w-xs">
+            <Link href="/choice/patientLogin" passHref className="w-full">
+              <button className="bg-primary text-white py-3 px-6 rounded-xl font-medium w-full hover:bg-blue-600 active:scale-95 transition-all shadow-md">
                 Login as Patient
               </button>
             </Link>
-            <Link href="/choice/patientSignup">
-              <button className="bg-secondary text-white py-3 px-6 rounded-full w-full sm:w-52 hover:bg-green-600 transition-colors">
+            <Link href="/choice/patientSignup" passHref className="w-full">
+              <button className="bg-secondary text-white py-3 px-6 rounded-xl font-medium w-full hover:bg-green-600 active:scale-95 transition-all shadow-md">
                 Signup as Patient
               </button>
             </Link>
@@ -84,15 +88,16 @@ export default function ChoicePage() {
         </div>
       </div>
 
-      <div className="text-center">
-        <p className="text-xl sm:text-2xl font-medium text-text mb-2">
+      {/* Greeting Indicator */}
+      <div className="text-center min-h-[4rem]">
+        <p className="text-xl sm:text-2xl font-semibold text-text transition-all duration-200">
           {selected === "doctor"
-            ? "Hello doctor!"
+            ? "Welcome back, Doctor!"
             : selected === "patient"
-            ? "Hello patient!"
-            : "Hello user!"}
+            ? "Welcome, Patient!"
+            : "Hello there!"}
         </p>
-        <p className="text-gray-500">Please choose an option to get started.</p>
+        <p className="text-sm text-gray-500 mt-1">Please select an profile category to enter.</p>
       </div>
     </div>
   );
